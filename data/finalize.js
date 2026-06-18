@@ -154,6 +154,8 @@
     out.group = scrub(it.group === 'Atlassian patterns' ? 'Common patterns' : it.group);
     out.tier = (SRC.categories.find(c => c.id === it.cat) || {}).name || it.cat;
     out.maturity = g.maturity || it.maturity || null;
+    // Archetypes have been reconciled against finalized governance -> promote hypothesis to reviewed.
+    if (it.cat === 'archetypes' && out.maturity === 'seeded-hypothesis') out.maturity = 'reviewed';
     out.status = g.maturity ? g.maturity : (STATUS[it.status] || 'stable');
     out.summary = scrub(g.summary || it.summary);
     out.spec = scrub(g.spec || it.spec);
@@ -171,7 +173,7 @@
   window.NVDS = {
     meta: {
       name: 'SIS Design System',
-      tagline: 'The finalized SIS design system — Quiet Graphite, derived from 14 prototypes.',
+      tagline: 'The SIS design system — Quiet Graphite. A living, versioned system (v1.1.0) derived from 14 prototypes; decisions are resolved but evolve under the deprecation policy.',
       designMd: SRC.meta.designMd,
       generated: SRC.meta.generated,
     },

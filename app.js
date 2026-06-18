@@ -10,7 +10,7 @@
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const itemLabel = (i) => i.name;
-  const MAT = { 'new': 'New', 'stable': 'Stable', 'component-candidate': 'Component candidate', 'pattern-contract': 'Pattern contract', 'seeded-hypothesis': 'Seeded hypothesis', 'n/a': 'Not applicable' };
+  const MAT = { 'new': 'New', 'stable': 'Stable', 'reviewed': 'Reviewed', 'component-candidate': 'Component candidate', 'pattern-contract': 'Pattern contract', 'seeded-hypothesis': 'Seeded hypothesis', 'n/a': 'Not applicable' };
   const maturityChip = (m) => m ? '<span class="ds-maturity ' + m.replace('/', '') + '">' + (MAT[m] || m) + '</span>' : '';
 
   // ---- origin prototype reference (served from repo root) ----------------

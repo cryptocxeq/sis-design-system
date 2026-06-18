@@ -1,8 +1,10 @@
-# SIS Design System — Finalized
+# SIS Design System
 
-The finalized, read-only SIS design system. All decisions are resolved and
-baked in; there is **no chooser** and **no external-taxonomy framing**. This is
-the system of record.
+The SIS design system — a **living, versioned** system (currently **v1.1.0**;
+see `CHANGELOG.md`). Read-only here: decisions are resolved and baked in, but
+they are not frozen — they evolve under the deprecation policy
+(`governance/versioning-and-deprecation.md`). No chooser, no external-taxonomy
+framing. This is the system of record.
 
 ## Run
 
@@ -29,7 +31,7 @@ python -m http.server 8620      # from C:\Users\Z\sis\novasis-ai-workflow
 | `data/finalize.js` | The transform: bakes decisions, strips the external-taxonomy framing, fills the gaps, re-statuses items. |
 | `data/decisions.json` | The resolved decisions this build was finalized against. |
 
-## How it was finalized
+## How it was built
 
 - **Decisions applied** from `data/decisions.json` — including your three
   overrides: selected rows = **flat tint**, active nav item = **fill only**,

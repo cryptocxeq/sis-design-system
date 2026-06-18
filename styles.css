@@ -200,3 +200,4 @@ html, body { margin: 0; height: 100%; }
 .ds-origin-note { color: var(--text-4); }
 .ds-impl { font: 500 11px/1 var(--font-mono); color: var(--text-3); background: var(--secondary); border: 1px solid var(--border); border-radius: 5px; padding: 4px 7px; margin-left: 8px; }
 .doc-item h3 .ds-impl { margin-left: 4px; }
+.ds-maturity.reviewed { color: var(--info); background: var(--info-surface); border-color: transparent; }

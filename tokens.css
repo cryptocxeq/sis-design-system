@@ -1,10 +1,11 @@
 /* ============================================================================
-   NovaSIS Design System — Canonical Tokens + Component Primitives (FINALIZED)
+   SIS Design System — Canonical Tokens + Component Primitives (v1.1.0)
    Doctrine: "Quiet Graphite" (dark) / "Porcelain Graphite" (light).
    Craft rules source of truth: docs/design_collection/governance/DESIGN.md
 
-   This is the FINALIZED build — all decisions resolved and baked in. The values
-   below are the system of record; they are not meant to be re-chosen.
+   System of record. Decisions are resolved and baked in, but the system is
+   living and versioned — values change only via the deprecation policy
+   (governance/versioning-and-deprecation.md), never silently.
    ========================================================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap');
