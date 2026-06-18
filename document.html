@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIS Design System — Document</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .doc-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; position: sticky; top: 0; background: var(--bg); padding: 12px 32px; border-bottom: 1px solid var(--border); z-index: var(--z-header); }
+    .doc-layout { display: flex; gap: 48px; max-width: 1240px; margin: 0 auto; padding: 0 32px; align-items: flex-start; }
+    .doc-side { width: 232px; flex: none; position: sticky; top: 57px; max-height: calc(100vh - 77px); overflow-y: auto; padding: 26px 0 48px; }
+    .doc-side .cat { font: 600 10.5px/1.5 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-4); margin: 18px 0 4px; padding: 0 10px; }
+    .doc-side .cat:first-child { margin-top: 0; }
+    .doc-side a { display: block; padding: 4px 10px; font-size: 12.5px; color: var(--text-2); text-decoration: none; border-radius: 6px; border-left: 2px solid transparent; }
+    .doc-side a:hover { background: var(--secondary); color: var(--text); }
+    .doc-side a.active { color: var(--accent-strong); border-left-color: var(--accent); background: var(--accent-surface); }
+    .doc { flex: 1; min-width: 0; max-width: 840px; padding: 40px 0 160px; }
+    .doc h1.cover { font: 600 40px/1.05 var(--font-display); letter-spacing: -0.03em; margin: 0 0 10px; }
+    .doc .cover-sub { font-size: 16px; color: var(--text-3); margin-bottom: 8px; max-width: 62ch; }
+    .doc-cat { font: 600 26px/1.2 var(--font-display); letter-spacing: -0.02em; margin: 60px 0 6px; padding-top: 18px; border-top: 2px solid var(--border-strong); scroll-margin-top: 72px; }
+    .doc-cat-desc { color: var(--text-3); font-size: 14px; margin-bottom: 20px; max-width: 70ch; }
+    .doc-item { margin: 34px 0; padding-bottom: 30px; border-bottom: 1px solid var(--border); scroll-margin-top: 72px; }
+    .doc-item h3 { font: 600 20px/1.25 var(--font-sans); margin: 0 0 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .doc-item .grp { font: 500 11px/1.4 var(--font-mono); color: var(--text-4); margin-left: auto; }
+    @media (max-width: 880px) { .doc-side { display: none; } .doc-layout { padding: 0 20px; } }
+    /* print backgrounds/tints (examples rely on them) */
+    .nv, .nv * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    @media print {
+      @page { margin: 14mm; }
+      .doc-top, .doc-side { display: none !important; }
+      .nv { min-height: 0 !important; display: block !important; background: #fff !important; }
+      .doc-layout { display: block; padding: 0; max-width: none; gap: 0; }
+      .doc { max-width: none; padding: 0; }
+      .doc h1.cover { margin-top: 0; }
+      .doc-cat { break-before: page; break-after: avoid; }
+      .doc-cat:first-of-type { break-before: avoid; }
+      .ds-frame, .ds-preview, .ds-speclist, .doc-item h3 { break-inside: avoid; }
+      .doc-item { break-inside: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nv" id="root">
+    <div class="doc-top">
+      <div style="font:600 14px var(--font-display)">◓ SIS Design System</div>
+      <div style="display:flex;gap:8px">
+        <a class="nv-btn sm" href="index.html">Browse ↗</a>
+        <button class="nv-btn sm" id="printBtn">Print / PDF</button>
+        <button class="nv-btn sm" id="themeBtn">◑ Theme</button>
+      </div>
+    </div>
+    <div class="doc-layout">
+      <nav class="doc-side" id="docSide"></nav>
+      <main class="doc" id="doc"></main>
+    </div>
+  </div>
+
+  <script src="data/examples.js"></script>
+  <script src="data/taxonomy.js"></script>
+  <script src="data/finalize.js"></script>
+  <script src="document.js"></script>
+</body>
+</html>

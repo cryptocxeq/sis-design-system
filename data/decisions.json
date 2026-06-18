@@ -1,0 +1,535 @@
+{
+  "meta": {
+    "name": "NovaSIS Design System",
+    "tagline": "Derived from 14 prototypes against the Atlassian Design System taxonomy.",
+    "atlassian": "https://atlassian.design/",
+    "designMd": "docs/design_collection/governance/DESIGN.md",
+    "generated": "2026-06-18",
+    "exported": "2026-06-18T08:22:40.392Z"
+  },
+  "decisions": {
+    "token-architecture": {
+      "title": "Token naming + theming mechanism",
+      "group": "Foundations / Tokens",
+      "chosen": "nv-class",
+      "chosenLabel": ".nv + .nv-dark class scope",
+      "recommended": "nv-class",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality",
+      "recommendationRationale": "Used by 8+ prototypes, and scoping tokens under a .nv root keeps them from leaking into the host page.",
+      "optionNote": "Flat semantic names (--bg, --text, --accent) scoped under a .nv root with a .nv-dark modifier. Most common; matches design-system-shell. Avoids leaking tokens to the host page.",
+      "sources": [
+        "design-system-shell/novasis-tokens.css",
+        "attendance",
+        "gradebook",
+        "financial"
+      ],
+      "vars": {}
+    },
+    "status-light": {
+      "title": "Light-mode status palette",
+      "group": "Foundations / Color",
+      "chosen": "muted-graphite",
+      "chosenLabel": "Muted graphite (design-shell)",
+      "recommended": "muted-graphite",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Governance (broke a tie)",
+      "recommendationRationale": "DESIGN.md derives status hues to sit calmly on porcelain surfaces. Prototype frequency was a tie, so the Quiet Graphite doctrine broke it against the louder web-standard ramp.",
+      "optionNote": "Desaturated, graphite-tuned hues that sit calmly on porcelain surfaces. Matches DESIGN.md derivations.",
+      "sources": [
+        "design-system-shell/novasis-tokens.css",
+        "graduation-transcripts/tokens.css"
+      ],
+      "vars": {
+        "--ok": "#1B7A4E",
+        "--warn": "#A85B17",
+        "--danger": "#BE3650",
+        "--info": "#2D6CB5"
+      }
+    },
+    "type-base": {
+      "title": "Base font size",
+      "group": "Foundations / Typography",
+      "chosen": "s14",
+      "chosenLabel": "14px — dense operational",
+      "recommended": "s14",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality + governance",
+      "recommendationRationale": "The plurality value, and it matches the dense, operational \"Linear/shadcn restraint\" doctrine for staff data surfaces.",
+      "optionNote": "Compact, shadcn/Linear-like density for staff data surfaces.",
+      "sources": [
+        "most prototypes"
+      ],
+      "vars": {
+        "--font-size-base": "14px"
+      }
+    },
+    "type-title": {
+      "title": "Page title scale",
+      "group": "Foundations / Typography",
+      "chosen": "30-500",
+      "chosenLabel": "30px / 500 — Section Heading",
+      "recommended": "30-500",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Governance (broke a tie)",
+      "recommendationRationale": "DESIGN.md §3 names \"Section Heading 30px/500\" as the operational page-title scale. Prototype frequency was split 27 vs 30, so governance broke the tie.",
+      "optionNote": "The canonical Section Heading scale; light weight, editorial.",
+      "sources": [
+        "scheduling",
+        "student-registry",
+        "parent-portal"
+      ],
+      "vars": {
+        "--title-size": "30px",
+        "--title-weight": "500"
+      }
+    },
+    "type-label-tracking": {
+      "title": "Uppercase label tracking",
+      "group": "Foundations / Typography",
+      "chosen": "t16",
+      "chosenLabel": "0.16em",
+      "recommended": "t16",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality",
+      "recommendationRationale": "The plurality value; the widest spacing reads most like a precise system micro-label.",
+      "optionNote": "Widest; most \"system label\" feel.",
+      "sources": [
+        "reporting",
+        "attendance",
+        "enrollment"
+      ],
+      "vars": {
+        "--label-tracking": "0.16em"
+      }
+    },
+    "radius-control": {
+      "title": "Control corner radius",
+      "group": "Foundations / Radius",
+      "chosen": "r10",
+      "chosenLabel": "10px",
+      "recommended": "r10",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality",
+      "recommendationRationale": "A clear plurality. The 8px/9px values are single-prototype outliers and 12px is a deprecated seed.",
+      "optionNote": "The plurality value.",
+      "sources": [
+        "most prototypes"
+      ],
+      "vars": {
+        "--radius-control": "10px"
+      }
+    },
+    "radius-card": {
+      "title": "Card corner radius",
+      "group": "Foundations / Radius",
+      "chosen": "r14",
+      "chosenLabel": "14px",
+      "recommended": "r14",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality",
+      "recommendationRationale": "The modal cluster value; 12px and 16px are single-source outliers.",
+      "optionNote": null,
+      "sources": [
+        "enrollment-registration",
+        "attendance"
+      ],
+      "vars": {
+        "--radius-card": "14px"
+      }
+    },
+    "radius-dialog": {
+      "title": "Dialog corner radius",
+      "group": "Foundations / Radius",
+      "chosen": "r18",
+      "chosenLabel": "18px",
+      "recommended": "r18",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality + governance",
+      "recommendationRationale": "Sits inside DESIGN.md’s stated 16–22px dialog range and is the middle of the observed spread.",
+      "optionNote": null,
+      "sources": [
+        "financial",
+        "gradebook"
+      ],
+      "vars": {
+        "--radius-dialog": "18px"
+      }
+    },
+    "control-height": {
+      "title": "Control height",
+      "group": "Foundations / Interaction states",
+      "chosen": "h36",
+      "chosenLabel": "36px",
+      "recommended": "h36",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality",
+      "recommendationRationale": "Plurality across gradebook, student-registry, and scheduling.",
+      "optionNote": null,
+      "sources": [
+        "gradebook",
+        "student-registry",
+        "scheduling"
+      ],
+      "vars": {
+        "--control-height": "36px"
+      }
+    },
+    "control-accent": {
+      "title": "Checkbox / toggle \"on\" color",
+      "group": "Components / Forms",
+      "chosen": "accent",
+      "chosenLabel": "Steel-blue accent",
+      "recommended": "accent",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Consistency",
+      "recommendationRationale": "DESIGN.md already assigns steel-blue to focus, selection, and active-filter states, so the checked state belongs to the same accent family. Graphite gives more contrast — a deliberate trade-off, not an oversight.",
+      "optionNote": "Consistent with focus/selection accents.",
+      "sources": [
+        "parent-portal",
+        "financial"
+      ],
+      "vars": {
+        "--control-on": "var(--accent)"
+      }
+    },
+    "input-focus": {
+      "title": "Input focus border",
+      "group": "Foundations / Interaction states",
+      "chosen": "blue",
+      "chosenLabel": "Blue focus border",
+      "recommended": "blue",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Governance + a11y",
+      "recommendationRationale": "DESIGN.md defines a dedicated \"Focus Blue\" token specifically for focus; turning the border blue is its intended, more conventional, and more legible use.",
+      "optionNote": "Clear, conventional focus affordance.",
+      "sources": [
+        "admissions",
+        "design-shell",
+        "financial",
+        "scheduling"
+      ],
+      "vars": {
+        "--input-focus-border": "var(--focus)"
+      }
+    },
+    "focus-ring": {
+      "title": "Focus ring geometry",
+      "group": "Foundations / Interaction states",
+      "chosen": "split",
+      "chosenLabel": "Split: double on buttons, single on inputs",
+      "recommended": "split",
+      "differsFromRecommended": false,
+      "recommendationBasis": "A11y + judgment",
+      "recommendationRationale": "Buttons sit on busy surfaces where an offset ring reads clearly; inputs already have a border so a single 3px ring suffices. Reconciles the two coexisting idioms by context rather than forcing one everywhere.",
+      "optionNote": "Buttons sit on busy surfaces (offset ring reads clearly); inputs already have a border (single ring suffices).",
+      "sources": [
+        "mixed canonical"
+      ],
+      "vars": {
+        "--focus-shadow-btn": "0 0 0 2px var(--bg), 0 0 0 4px var(--focus-ring)",
+        "--focus-shadow-input": "0 0 0 3px var(--focus-ring)"
+      }
+    },
+    "danger-style": {
+      "title": "Danger button treatment",
+      "group": "Components / Forms",
+      "chosen": "tinted",
+      "chosenLabel": "Tinted surface",
+      "recommended": "tinted",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality + governance",
+      "recommendationRationale": "The plurality treatment, and the restraint doctrine reserves loud solid fills for the rare irreversible confirm.",
+      "optionNote": "Coral text on a faint coral fill. Restrained; reserves solid fill for the rare irreversible action.",
+      "sources": [
+        "admissions",
+        "gradebook",
+        "financial",
+        "student-registry"
+      ],
+      "vars": {
+        "--danger-btn-bg": "var(--danger-surface)",
+        "--danger-btn-fg": "var(--danger)",
+        "--danger-btn-border": "transparent"
+      }
+    },
+    "badge-style": {
+      "title": "Badge case treatment",
+      "group": "Components / Labels",
+      "chosen": "mixedcase",
+      "chosenLabel": "Mixed case",
+      "recommended": "mixedcase",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality + a11y",
+      "recommendationRationale": "The plurality; mixed case keeps long status words scannable, supporting the \"status is always labelled\" rule.",
+      "optionNote": "Easier to read; status words stay legible.",
+      "sources": [
+        "student-registry",
+        "enrollment",
+        "attendance"
+      ],
+      "vars": {
+        "--badge-transform": "none"
+      }
+    },
+    "tab-indicator": {
+      "title": "Active tab indicator color",
+      "group": "Components / Navigation",
+      "chosen": "accent-strong",
+      "chosenLabel": "Steel-blue (accent-strong)",
+      "recommended": "accent-strong",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Consistency",
+      "recommendationRationale": "Keeps the active indicator in the system-accent family instead of competing with primary ink.",
+      "optionNote": null,
+      "sources": [
+        "student-registry",
+        "enrollment-registration"
+      ],
+      "vars": {
+        "--tab-indicator": "var(--accent-strong)"
+      }
+    },
+    "table-selected": {
+      "title": "Selected-row treatment",
+      "group": "Components / Text and data display",
+      "chosen": "flat",
+      "chosenLabel": "Flat tint only",
+      "recommended": "bar",
+      "differsFromRecommended": true,
+      "recommendationBasis": "Plurality + a11y",
+      "recommendationRationale": "The plurality; the bar is a scannable anchor down a long district-scale table.",
+      "optionNote": null,
+      "sources": [
+        "enrollment-registration"
+      ],
+      "vars": {
+        "--table-selected-bar": "none"
+      }
+    },
+    "avatar-size": {
+      "title": "Default avatar size",
+      "group": "Components / Images and icons",
+      "chosen": "a28",
+      "chosenLabel": "28px",
+      "recommended": "a28",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality",
+      "recommendationRationale": "The plurality baseline; the smallest footprint suits dense directories.",
+      "optionNote": null,
+      "sources": [
+        "design-system-shell"
+      ],
+      "vars": {
+        "--avatar-size": "28px"
+      }
+    },
+    "icon-size": {
+      "title": "Default icon size",
+      "group": "Foundations / Iconography",
+      "chosen": "i16",
+      "chosenLabel": "16px",
+      "recommended": "i16",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality + consistency",
+      "recommendationRationale": "The plurality, and 16px pairs with 14px text without overpowering it.",
+      "optionNote": null,
+      "sources": [
+        "gradebook",
+        "financial",
+        "reporting"
+      ],
+      "vars": {
+        "--icon-size": "16px"
+      }
+    },
+    "icon-stroke": {
+      "title": "Icon stroke width",
+      "group": "Foundations / Iconography",
+      "chosen": "s175",
+      "chosenLabel": "1.75",
+      "recommended": "s175",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality",
+      "recommendationRationale": "The median of the 1.6–2.0 drift; 2.0 reads heavy against the restrained aesthetic and 1.6 is too faint at 16px.",
+      "optionNote": null,
+      "sources": [
+        "attendance",
+        "reporting",
+        "graduation"
+      ],
+      "vars": {
+        "--icon-stroke": "1.75"
+      }
+    },
+    "z-scale": {
+      "title": "Overlay z-index",
+      "group": "Foundations / Z-index",
+      "chosen": "canonical",
+      "chosenLabel": "dialog 70 · toast 90",
+      "recommended": "canonical",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality",
+      "recommendationRationale": "The plurality; graduation’s dialog 80 is a lone outlier. Gives a clean, non-overlapping stack.",
+      "optionNote": null,
+      "sources": [
+        "attendance",
+        "student-registry"
+      ],
+      "vars": {
+        "--z-dialog": "70",
+        "--z-toast": "90"
+      }
+    },
+    "skeleton-timing": {
+      "title": "Skeleton shimmer timing",
+      "group": "Components / Loading",
+      "chosen": "ease",
+      "chosenLabel": "1.4s ease",
+      "recommended": "ease",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality",
+      "recommendationRationale": "The plurality; ease feels less mechanical than the linear variant.",
+      "optionNote": null,
+      "sources": [
+        "parent-portal",
+        "student-registry"
+      ],
+      "vars": {
+        "--skeleton-anim": "nv-shimmer 1.4s ease infinite"
+      }
+    },
+    "shell-sidebar": {
+      "title": "Sidebar width",
+      "group": "Foundations / Layout",
+      "chosen": "w240",
+      "chosenLabel": "240px",
+      "recommended": "w240",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Promoted pattern",
+      "recommendationRationale": "The value specified in the promoted app-shell.md contract — not just an average of the prototypes.",
+      "optionNote": null,
+      "sources": [
+        "patterns/app-shell.md"
+      ],
+      "vars": {
+        "--sidebar-width": "240px"
+      }
+    },
+    "shell-rail": {
+      "title": "Collapsed rail width",
+      "group": "Foundations / Layout",
+      "chosen": "r56",
+      "chosenLabel": "56px",
+      "recommended": "r56",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Promoted pattern",
+      "recommendationRationale": "Specified in the promoted app-shell.md contract.",
+      "optionNote": null,
+      "sources": [
+        "patterns/app-shell.md"
+      ],
+      "vars": {
+        "--rail-width": "56px"
+      }
+    },
+    "shell-topbar": {
+      "title": "Top bar height",
+      "group": "Foundations / Layout",
+      "chosen": "t52",
+      "chosenLabel": "52px",
+      "recommended": "t52",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Promoted pattern",
+      "recommendationRationale": "Specified in the promoted app-shell.md contract.",
+      "optionNote": null,
+      "sources": [
+        "patterns/app-shell.md"
+      ],
+      "vars": {
+        "--topbar-height": "52px"
+      }
+    },
+    "nav-context": {
+      "title": "Top-bar context element",
+      "group": "Components / Navigation",
+      "chosen": "spine",
+      "chosenLabel": "Scope spine (interactive)",
+      "recommended": "spine",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Promoted pattern (overrides plurality)",
+      "recommendationRationale": "This diverges from prototype plurality — 6 of 9 shipped a passive breadcrumb. But app-shell.md elevates context to a switchable, explainable control plane (school / term / role), which is the intended architecture. Governance authority over raw frequency.",
+      "optionNote": "School / AY·Term / Role chain; each segment opens an explainability popover and re-scopes all modules.",
+      "sources": [
+        "patterns/app-shell.md",
+        "role-aware-cockpit",
+        "reporting"
+      ],
+      "vars": {}
+    },
+    "nav-active": {
+      "title": "Active nav-item indicator",
+      "group": "Components / Navigation",
+      "chosen": "fill",
+      "chosenLabel": "Accent-surface fill only",
+      "recommended": "inset-edge",
+      "differsFromRecommended": true,
+      "recommendationBasis": "Promoted pattern + plurality",
+      "recommendationRationale": "Used by the canonical cockpit and enrollment; clear without the layout-shifting absolute pill.",
+      "optionNote": null,
+      "sources": [
+        "admissions"
+      ],
+      "vars": {}
+    },
+    "field-label": {
+      "title": "Form field label style",
+      "group": "Patterns / Forms",
+      "chosen": "uppercase",
+      "chosenLabel": "Uppercase micro-label",
+      "recommended": "uppercase",
+      "differsFromRecommended": false,
+      "recommendationBasis": "Plurality + governance",
+      "recommendationRationale": "The plurality among token-driven prototypes, and it fits the editorial doctrine. Sentence-case is the better call for guardian-facing forms — the documented alternative.",
+      "optionNote": "Editorial, system feel; pairs with dense forms.",
+      "sources": [
+        "enrollment",
+        "student-registry",
+        "reporting"
+      ],
+      "vars": {}
+    },
+    "select-style": {
+      "title": "Select architecture",
+      "group": "Components / Forms",
+      "chosen": "trigger",
+      "chosenLabel": "Custom popover trigger",
+      "recommended": "native",
+      "differsFromRecommended": true,
+      "recommendationBasis": "A11y",
+      "recommendationRationale": "A real <select> is accessible by default (keyboard, screen reader, mobile); the custom-popover variants need ARIA listbox work to match it.",
+      "optionNote": "Fully custom; needs ARIA listbox work.",
+      "sources": [
+        "design-system-shell"
+      ],
+      "vars": {}
+    },
+    "message-model": {
+      "title": "Messaging taxonomy",
+      "group": "Patterns / Messages",
+      "chosen": "three",
+      "chosenLabel": "Three constructs: banner / section / inline",
+      "recommended": "three",
+      "differsFromRecommended": false,
+      "recommendationBasis": "A11y + Atlassian parity",
+      "recommendationRationale": "Mirrors Atlassian’s own taxonomy and matches the three structurally-distinct jobs the prototypes already implemented under inconsistent names — consolidation, not invention.",
+      "optionNote": "Page-level banner (transparent border, no shadow), in-section message (tone border + shadow), inline field message (text only). Mirrors Atlassian.",
+      "sources": [
+        "attendance",
+        "financial",
+        "design-shell"
+      ],
+      "vars": {}
+    }
+  }
+}

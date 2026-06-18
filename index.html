@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIS Design System</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="nv" id="root">
+    <header class="ds-top">
+      <div class="ds-brand">
+        <span class="ds-logo">◓</span>
+        <div>
+          <div class="ds-title">SIS Design System</div>
+          <div class="ds-sub">Finalized · Quiet Graphite</div>
+        </div>
+      </div>
+      <div class="ds-stepper">
+        <button class="nv-btn sm" id="prevBtn" title="Previous (←)">◀</button>
+        <span class="ds-step-pos" id="stepPos">—</span>
+        <button class="nv-btn sm" id="nextBtn" title="Next (→)">▶</button>
+      </div>
+      <div class="ds-top-actions">
+        <a class="nv-btn sm" href="document.html" title="Single-page document">Document ↗</a>
+        <button class="nv-btn sm" id="themeBtn" title="Toggle theme">◑ Theme</button>
+      </div>
+    </header>
+    <div class="ds-body">
+      <nav class="ds-nav" id="nav"></nav>
+      <main class="ds-main" id="main"></main>
+    </div>
+  </div>
+
+  <script src="data/examples.js"></script>
+  <script src="data/taxonomy.js"></script>
+  <script src="data/finalize.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
