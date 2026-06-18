@@ -103,7 +103,39 @@
       summary: 'Dense, scannable data table — the backbone of operational surfaces.',
       spec: 'Sticky uppercase header on --shell with sort carets (click to sort, aria-sort announced); rows at 13px with --border separators and hover --secondary. Selected rows use a flat --selection tint (finalized: no left bar). Density is token-driven (--row-h: compact 44 / default 56 / comfortable 64). Identity-bearing columns lead; numeric columns right-align. The four data states — loading (skeleton rows that preserve structure), clean-empty, filtered-empty, error (in-table, with retry) — are first-class, never a blank box. Directories must ship search, filter, and pagination at district scale.' },
     'c-dynamictable': { preview: 'tableFull' },
+    // overlap resolution — defer duplicates to the canonical entry
+    'c-dropdown': { seeAlso: 'c-menu', summary: 'Anchored action list — the same component as Menu.',
+      spec: 'Identical to Menu: a popover list of actions/options anchored to a trigger. Dialog surface, --border-strong, --shadow-pop; items at --radius-control with hover --secondary; separator and a danger item variant. "Dropdown menu" and "Menu" are one component — see Menu.' },
+    'c-popup': { seeAlso: 'c-inlinedialog', summary: 'Anchored overlay container — the same surface as Inline dialog (Popover).',
+      spec: 'The generic anchored-overlay primitive. "Popup", "Inline dialog", and "Popover" are one surface in SIS; Tooltip is its label-only variant. Use Inline dialog as the canonical entry — see Inline dialog.' },
+    // archetype reconciliation — governance divergence notes (origin prototype vs finalized rules)
+    'arch-entity-registry-workspace': { governanceNote: 'Origin prototype browses records via a side detail drawer (forbidden). The isolated rebuild uses a full-page Record Workspace; the drawer / tweaks chrome is dropped.' },
+    'arch-profile-360-workspace': { governanceNote: 'In the prototype this is reached via the forbidden registry drawer — route to the full page instead.' },
+    'arch-spreadsheet-matrix-workspace': { governanceNote: 'Explain-this-cell uses a forbidden "drawer" preset in the prototype; use the bottom inspector / inline / popover instead.' },
+    'arch-teacher-fast-action-workspace': { governanceNote: 'No dedicated fast-action screen exists yet — build it, do not reuse the full gradebook grid.' },
+    'arch-analytics-drilldown-dashboard': { governanceNote: 'Structural gap: the prototype has no per-row drilldown route (the grid is the leaf). Add a summary-to-cause detail path.' },
+    'arch-guardian-mobile-action-flow': { governanceNote: 'The prototype wraps the flow in a staff / phone surface switcher (a board) — show the guardian mobile flow only, not the switcher.' },
   };
+
+  // Stubs for the patterns identified as missing (newly added; to be fully specified).
+  const NEW_PATTERNS = [
+    ['multi-step-wizard', 'Multi-Step Wizard', 'Forms & flows', ['tracker', 'formBlock'], 'A guided multi-step flow (admissions intake, enrollment): a Progress Tracker plus one focused step per screen, with Back/Next, per-step validation, and a review-before-submit step. Draft is preserved between steps.'],
+    ['notification-inbox', 'Notification Inbox', 'Messaging & comms', ['inbox'], 'A user-facing list of notifications (distinct from the ops-facing Communication Health Console): read/unread, grouped by recency, each with a status badge and a deep link to the source. Critical items never rely on a toast alone.'],
+    ['global-search', 'Global Search Results', 'Navigation & shell', ['commandPalette'], 'A full results surface beyond the Command Palette accelerator: typed/grouped results (students, staff, records), permission-filtered, with empty and no-permission states shown rather than silently omitted.'],
+    ['settings-preferences', 'Settings & Preferences', 'Forms & flows', ['formBlock'], 'A user-level preferences surface (distinct from the admin Configuration Editor): grouped settings, immediate or explicit-save semantics stated, read-only and permission states.'],
+    ['data-import', 'Data Import & Mapping', 'Data tables', ['toolbar', 'table'], 'Upload a file, map columns to fields, preview validated rows with per-row errors, then commit as a governed job. Never imports silently — the preview + error pass is mandatory.'],
+    ['activity-timeline', 'Activity Timeline', 'Record workspaces', ['timeline'], 'A standalone chronological history of changes on a record (who / what / when), distinct from the in-page audit summary. Read-only; entries link to the change.'],
+    ['bulk-edit', 'Bulk Edit Surface', 'Data tables', ['bulkBar', 'table'], 'A reusable multi-select + bulk-action contract (lifted out of the directory table): selection bar with count, the available actions, a preview of the blast radius, and a confirmation for consequential changes.'],
+    ['onboarding-flow', 'Onboarding Flow', 'Messaging & banners', 'spotlight', 'Sequences Spotlight coachmarks for genuinely new capabilities, dismissible, never blocking the task. Used sparingly — not a tour of everything.'],
+    ['save-draft', 'Save & Draft', 'Ceremonies', 'banner', 'Lightweight draft/autosave semantics for low-risk edits (distinct from the commit Ceremonies): a clear saved/saving/unsaved indicator, never autosaving destructive changes.'],
+    ['help-contextual', 'Contextual Help', 'Navigation & shell', 'popoverdemo', 'In-context assistance anchored to a control (a Popover with a short explanation and a link to docs), rather than a separate help section. Optional, never required to complete a task.'],
+  ].map(([slug, name, grp, ex, spec]) => {
+    const o = { id: 'np-' + slug, slug: slug, cat: 'patterns', group: 'SIS patterns — ' + grp, name: name,
+      status: 'new', maturity: 'new', summary: spec.split('.')[0] + '.', spec: spec + '\n\n(Stub — newly identified pattern; full cross-prototype contract to follow.)',
+      sources: ['(new)'] };
+    if (Array.isArray(ex)) o.recipe = ex; else o.preview = ex;
+    return o;
+  });
 
   const STATUS = { gap: 'new', conflict: 'stable', derived: 'stable' };
 
@@ -144,7 +176,7 @@
       generated: SRC.meta.generated,
     },
     categories: SRC.categories.map(c => c.id === 'content' ? { id: 'content', name: 'Content & microcopy' } : c),
-    items: SRC.items.map(finalizeItem),
+    items: SRC.items.map(finalizeItem).concat(NEW_PATTERNS),
     forbidden: SRC.forbidden.map(scrub),
     doctrine: SRC.doctrine.map(d => [scrub(d[0]), scrub(d[1])]),
     decisions: SRC.decisions,

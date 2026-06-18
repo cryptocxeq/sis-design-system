@@ -44,7 +44,9 @@
   // Live prototypes are only available when served from the repo root (local dev);
   // on a static deploy (e.g. GitHub Pages) they're omitted so nothing 404s.
   const PROTO_ENABLED = !/(github\.io|pages\.dev|netlify\.app)$/i.test(location.hostname);
-  const originUrl = (it) => { if (!PROTO_ENABLED) return null; const p = it.proto || PROTO_OF[it.slug]; return (p && PROTO_ENTRY[p]) ? { p, url: '/design-system/prototypes/' + PROTO_ENTRY[p] } : null; };
+  // Prototypes whose entry is a draggable "design board" / surface switcher — never shown as a product view.
+  const BOARD_PROTOS = { 'graduation-transcripts': 1, 'role-aware-operations-cockpit': 1, 'design-system-shell': 1, 'parent-portal': 1 };
+  const originUrl = (it) => { if (!PROTO_ENABLED) return null; const p = it.proto || PROTO_OF[it.slug]; if (!p || BOARD_PROTOS[p] || !PROTO_ENTRY[p]) return null; return { p, url: '/design-system/prototypes/' + PROTO_ENTRY[p] }; };
 
   // ---- example rendering ------------------------------------------------
   function usage(cap, inner) { return '<div class="ds-usage"><div class="ds-usage-cap">▤ ' + esc(cap) + '</div><div class="ds-frame">' + inner + '</div></div>'; }
@@ -125,6 +127,11 @@
         return '<span class="ds-src ds-composes"' + (t ? ' data-goitem="' + t.id + '"' : '') + '>' + esc(t ? t.name : s) + '</span>';
       }).join('') + '</div>';
     }
+    if (it.seeAlso) {
+      const t = DS.items.find(x => x.id === it.seeAlso);
+      if (t) h += '<div class="ds-origin">Canonical entry: <span class="ds-link ds-composes" data-goitem="' + t.id + '">' + esc(t.name) + ' &rarr;</span></div>';
+    }
+    if (it.governanceNote) h += '<div class="ds-callout" style="border-left:3px solid var(--warn)"><b>Governance note.</b> ' + esc(it.governanceNote) + '</div>';
     if (it.decisionSpecs && it.decisionSpecs.length) {
       h += '<div class="ds-sec-label">Specification (resolved)</div><div class="ds-speclist">' +
         it.decisionSpecs.map(d => '<div class="ds-specrow"><span class="ds-speck">' + esc(d.title) + '</span><span class="ds-specv">' + esc(d.value) + '</span></div>').join('') + '</div>';

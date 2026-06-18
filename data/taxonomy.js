@@ -961,6 +961,8 @@
     'Placeholder text instead of visible labels; tables missing loading/empty/error/permission states',
     'Hardcoded colors / arbitrary radii / one-off shadows outside the token system; arbitrary z-index',
     'Sibling margins instead of gap; shadcn defaults without DESIGN.md token adaptation',
+    'Emoji or decorative pictographs in product UI — use the Lucide-style icon system or a text label',
+    'Draggable pan/zoom design boards as a product surface — ship a single screen or screens wired with real navigation',
   ];
 
   // Core craft doctrine, summarized from governance/DESIGN.md — the authority the
