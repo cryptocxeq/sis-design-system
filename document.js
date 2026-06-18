@@ -4,7 +4,7 @@
   const docEl = document.getElementById('doc');
   const root = document.getElementById('root');
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const MAT = { 'new': 'New', 'stable': 'Stable', 'reviewed': 'Reviewed', 'component-candidate': 'Component candidate', 'pattern-contract': 'Pattern contract', 'seeded-hypothesis': 'Seeded hypothesis', 'n/a': 'Not applicable' };
+  const MAT = { 'new': 'New', 'stable': 'Stable', 'reviewed': 'Reviewed', 'promoted-pattern': 'Promoted pattern', 'reconciled-candidate': 'Reconciled candidate', 'prototype-named': 'Prototype-named', 'rejected': 'Rejected', 'component-candidate': 'Component candidate', 'pattern-contract': 'Pattern contract', 'seeded-hypothesis': 'Seeded hypothesis', 'n/a': 'Not applicable' };
   const maturityChip = (m) => m ? '<span class="ds-maturity ' + m.replace('/', '') + '">' + (MAT[m] || m) + '</span>' : '';
   const swatch = (v, n) => '<div class="ds-swatch"><div class="chip" style="background:var(' + v + ')"></div><div class="name">' + n + '</div><div class="hex">' + v + '</div></div>';
   function usage(cap, inner) { return '<div class="ds-usage"><div class="ds-usage-cap">▤ ' + esc(cap) + '</div><div class="ds-frame">' + inner + '</div></div>'; }

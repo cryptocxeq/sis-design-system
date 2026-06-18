@@ -10,7 +10,7 @@
 
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const itemLabel = (i) => i.name;
-  const MAT = { 'new': 'New', 'stable': 'Stable', 'reviewed': 'Reviewed', 'component-candidate': 'Component candidate', 'pattern-contract': 'Pattern contract', 'seeded-hypothesis': 'Seeded hypothesis', 'n/a': 'Not applicable' };
+  const MAT = { 'new': 'New', 'stable': 'Stable', 'reviewed': 'Reviewed', 'promoted-pattern': 'Promoted pattern', 'reconciled-candidate': 'Reconciled candidate', 'prototype-named': 'Prototype-named', 'rejected': 'Rejected', 'component-candidate': 'Component candidate', 'pattern-contract': 'Pattern contract', 'seeded-hypothesis': 'Seeded hypothesis', 'n/a': 'Not applicable' };
   const maturityChip = (m) => m ? '<span class="ds-maturity ' + m.replace('/', '') + '">' + (MAT[m] || m) + '</span>' : '';
 
   // ---- origin prototype reference (served from repo root) ----------------
@@ -131,6 +131,7 @@
       const t = DS.items.find(x => x.id === it.seeAlso);
       if (t) h += '<div class="ds-origin">Canonical entry: <span class="ds-link ds-composes" data-goitem="' + t.id + '">' + esc(t.name) + ' &rarr;</span></div>';
     }
+    if (it.rejected) h += '<div class="ds-callout" style="border-left:3px solid var(--danger)"><b>Rejected.</b> The derivation ledger marks this pattern <b>rejected</b> — do not build it. See <span class="ds-link ds-composes" data-goto="forbidden">Forbidden patterns &rarr;</span></div>';
     if (it.governanceNote) h += '<div class="ds-callout" style="border-left:3px solid var(--warn)"><b>Governance note.</b> ' + esc(it.governanceNote) + '</div>';
     if (it.decisionSpecs && it.decisionSpecs.length) {
       h += '<div class="ds-sec-label">Specification (resolved)</div><div class="ds-speclist">' +
@@ -151,6 +152,7 @@
     }
     mainEl.innerHTML = h;
     mainEl.querySelectorAll('[data-goitem]').forEach(e => e.addEventListener('click', () => go('item', e.dataset.goitem)));
+    mainEl.querySelectorAll('[data-goto]').forEach(e => e.addEventListener('click', () => go(e.dataset.goto, null)));
   }
 
   function renderOverview() {
